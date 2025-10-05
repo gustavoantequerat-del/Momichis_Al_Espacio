@@ -1,0 +1,42 @@
+{
+  "compilerOptions": {
+    /* === Paths === */
+    "baseUrl": "./src",
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    /* === React & JSX === */
+    "jsx": "react-jsx",
+
+    /* === Módulos y target === */
+    "module": "esnext",
+    "target": "es6",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+
+    /* === Archivos JS y TS mezclados === */
+    "allowJs": true,
+    "checkJs": false,
+    "resolveJsonModule": true,
+
+    /* === Type Checking === */
+    "strict": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "isolatedModules": true,
+
+    /* === Salida y mapas === */
+    "sourceMap": true,
+    "declaration": false,
+
+    /* === Tipos === */
+    "types": ["react", "react-dom"],
+
+    /* === Optimizaciones === */
+    "noUncheckedIndexedAccess": false,
+    "exactOptionalPropertyTypes": false
+  },
+  "include": ["src"],
+  "exclude": ["node_modules"]
+}

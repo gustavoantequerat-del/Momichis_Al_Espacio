@@ -1,0 +1,130 @@
+.benefits-page {
+  min-height: 100vh;
+  padding: 2rem;
+  background: radial-gradient(circle at top, #0a0a1a, #000);
+  color: #e0f7fa;
+  text-align: center;
+  font-family: "Orbitron", sans-serif;
+  overflow-x: hidden;
+}
+
+.benefits-title {
+  font-size: 2.6rem;
+  color: #00bfff;
+  text-shadow: 0 0 10px #00bfff, 0 0 20px #007bff;
+  margin-bottom: 1rem;
+}
+
+.benefits-intro {
+  font-size: 1.2rem;
+  color: #b3e5fc;
+  max-width: 850px;
+  margin: 0 auto 3rem;
+  line-height: 1.6;
+}
+
+.cards-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+/* tarjeta base */
+.benefit-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 2px solid transparent;
+  border-radius: 14px;
+  width: 320px;
+  padding: 1.25rem;
+  text-align: center;
+  color: #fff;
+  transform: translateY(8px) scale(0.98);
+  opacity: 0;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(.2,.9,.2,1), opacity 0.35s ease, box-shadow 0.35s ease;
+  backdrop-filter: blur(8px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* cuando react marca visible (controlado por estado visibleIds) */
+.benefit-card.visible {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* hover */
+.benefit-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 6px 28px rgba(0, 191, 255, 0.12);
+}
+
+/* encabezado y textos */
+.benefit-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.8rem;
+}
+
+.card-short {
+  font-size: 1rem;
+  color: #cbeeff;
+  margin-bottom: 0.8rem;
+  line-height: 1.4;
+}
+
+/* contenido expandible: usa max-height para transición suave y accesible */
+.expandable-content {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.45s ease, opacity 0.35s ease, padding 0.35s ease;
+}
+
+.expandable-content.open {
+  max-height: 480px; /* suficiente para el párrafo */
+  opacity: 1;
+  padding-top: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+/* texto expandido */
+.expanded-text {
+  text-align: justify;
+  color: #e6f8ff;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+/* botón */
+.learn-more {
+  border: none;
+  color: #000;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  font-family: "Orbitron", sans-serif;
+}
+
+.learn-more:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 6px 24px rgba(255, 255, 255, 0.06);
+}
+
+/* tarjeta expanded (ligero cambio estético) */
+.benefit-card.expanded {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-4px) scale(1.01);
+}
+
+/* responsive */
+@media (max-width: 768px) {
+  .benefit-card {
+    width: 92%;
+  }
+  .benefits-title {
+    font-size: 2rem;
+  }
+}

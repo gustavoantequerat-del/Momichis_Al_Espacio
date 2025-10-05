@@ -1,0 +1,244 @@
+.home {
+  text-align: center;
+  color: #e0f7fa;
+  min-height: 100vh;
+  padding: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  z-index: 10;
+}
+
+/* === TÍTULO PRINCIPAL MÁS NÍTIDO === */
+.home h1 {
+  font-size: 4.2rem;
+  font-weight: 900;
+  margin-bottom: 0rem;
+  margin-top: -2rem;
+  opacity: 0;
+  transform: translateY(20px);
+  position: relative;
+  z-index: 10;
+
+  /* Gradiente azul brillante */
+  background: linear-gradient(90deg, #1bc3f2, #90e0f2, #d8ffff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  /* Contorno blanco sutil para nitidez */
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.25);
+
+  /* Brillo refinado — sin exceso de blur */
+  text-shadow:
+    0 0 6px #00c8ff;
+
+  /* Animación */
+  
+  animation-delay: 0.3s;
+}
+
+/* Animación con entrada y brillo gradual */
+@keyframes blueGlowFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+    text-shadow:
+      0 0 2px #00c8ff,
+      0 0 4px #33e0ff;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    text-shadow:
+      0 0 6px #00c8ff,
+      0 0 10px #33e0ff,
+      0 0 20px rgba(100, 240, 255, 0.6);
+  }
+}
+
+/* Subtítulo o texto complementario */
+.home p {
+  font-size: 1.5rem;
+  margin-bottom: 6rem;
+  opacity: 0;
+  transform: translateY(20px);
+  position: relative;
+  z-index: 10;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+
+  /* --- NUEVO ESTILO --- */
+  color: #ffffff; /* Texto blanco puro */
+  letter-spacing: 0.5px; /* Espaciado fino para elegancia */
+  font-weight: 400;
+  line-height: 1.6;
+
+  /* Sutil brillo blanco-azulado */
+  text-shadow:
+    0 0 4px rgba(255, 255, 255, 0.6),
+    0 0 8px rgba(118, 228, 247, 0.3);
+
+  /* Efecto de aparición suave */
+  animation: fadeInParagraph 1.5s ease forwards;
+  animation-delay: 0.8s;
+}
+
+/* Animación suave para el párrafo */
+@keyframes fadeInParagraph {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+    text-shadow: 0 0 2px rgba(255, 255, 255, 0.3);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    text-shadow:
+      0 0 4px rgba(255, 255, 255, 0.6),
+      0 0 8px rgba(118, 228, 247, 0.3);
+  }
+}
+
+
+/* === CONTENEDOR DEL GIF === */
+.gif-container {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+  overflow: visible;
+  z-index: 10;
+}
+
+/* Botón de inicio */
+.gif-start-button {
+  background-color: #4b5e9d;
+  color: white;
+  font-weight: 600;
+  padding: 1rem 2.5rem;
+  border: none;
+  border-radius: 1rem;
+  cursor: pointer;
+  position: absolute;
+  z-index: 20;
+  box-shadow: 0 4px 15px rgba(75, 94, 157, 0.3), 0 0 10px rgba(118, 228, 247, 0.2);
+  transition: all 0.3s ease-in-out;
+}
+
+.gif-start-button:hover {
+  background-color: #3b4a7a;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(75, 94, 157, 0.5), 0 0 15px rgba(118, 228, 247, 0.4);
+}
+
+/* Imagen del GIF */
+.gif-image {
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  filter: blur(5px);
+  opacity: 0.7;
+  transition: filter 0.5s, opacity 0.5s;
+  z-index: 5;
+}
+
+.gif-image.gif-active {
+  filter: none;
+  opacity: 1;
+}
+
+/* === BOTONES DE NAVEGACIÓN === */
+.navigation-buttons {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 15;
+  opacity: 1;
+}
+
+/* Posiciones y estilo de los botones */
+.nav-button {
+  background: linear-gradient(45deg, #4b5e9d, #76e4f7);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 0.9rem 2.5rem;
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 15px rgba(75, 94, 157, 0.4), 0 0 10px rgba(118, 228, 247, 0.3);
+  border: 2px solid #5cd1e0;
+  text-shadow: 0 0 5px rgba(118, 228, 247, 0.5);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nav-button:hover {
+  background: linear-gradient(45deg, #3b4a7a, #5cd1e0);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(75, 94, 157, 0.6), 0 0 15px rgba(92, 209, 224, 0.5);
+}
+
+/* Ubicaciones específicas */
+.nav-button:nth-child(1) {
+  position: absolute;
+  top: -30px;
+  left: 65%;
+  transform: translateX(-50%);
+}
+
+.nav-button:nth-child(2) {
+  position: absolute;
+  top: 60%;
+  left: -10px;
+  transform: translateY(-50%);
+}
+
+/* Botón 3 - Beneficios en la Tierra: más arriba */
+.nav-button:nth-child(3) {
+  position: absolute;
+  top: 72%; /* antes 80%, sube más el botón */
+  right: -50px; /* ajusta más al centro */
+  transform: translateY(-50%);
+}
+
+/* Botón 4 - Simulador: más a la derecha */
+.nav-button:nth-child(4) {
+  position: absolute;
+  top: 95%; /* antes 100%, un poco más arriba */
+  left: 120px; /* antes 1px, lo mueve a la derecha */
+  transform: translateY(-50%);
+}
+
+
+/* Animaciones de entrada */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 640px) {
+  .home h1 { font-size: 2.5rem; }
+  .home p { font-size: 1.2rem; }
+  .nav-button { font-size: 1rem; padding: 0.7rem 1.8rem; }
+  .gif-container { max-width: 100%; height: 300px; }
+  .nav-button:nth-child(1) { top: -5px; left: 50%; }
+  .nav-button:nth-child(2) { top: 50%; left: -5px; }
+  .nav-button:nth-child(3) { top: 50%; right: -5px; }
+  .nav-button:nth-child(4) { top: 50%; left: -5px; }
+}

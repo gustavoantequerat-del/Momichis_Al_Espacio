@@ -1,0 +1,51 @@
+export const PARTS = [
+  {
+    id: "moduloPunta",
+    name: "Módulo Punta",
+    texture: "/assets/parts/ModuloPunta.png",
+    width: 128,
+    height: 256,
+  },
+  {
+    id: "moduloCuerpo",
+    name: "Módulo Cuerpo",
+    texture: "/assets/parts/ModuloCuerpo.png",
+    width: 128,
+    height: 256,
+  },
+  {
+    id: "moduloBase",
+    name: "Módulo Base",
+    texture: "/assets/parts/ModuloBase.png",
+    width: 128,
+    height: 128,
+  },
+  {
+    id: "tanqueExterno",
+    name: "Tanque Externo",
+    texture: "/assets/parts/ModuloTanqueExterno.png",
+    width: 128,
+    height: 256,
+  },
+  {
+    id: "booster",
+    name: "Booster",
+    texture: "/assets/parts/Booster.png",
+    width: 128,
+    height: 256,
+  },
+  {
+    id: "satelite",
+    name: "Satélite",
+    texture: "/assets/parts/ModuloSatelite.png",
+    width: 128,
+    height: 256,
+  },
+  {
+    id: "panelSolar",
+    name: "Panel Solar",
+    texture: "/assets/parts/ModuloPanelSolar.png",
+    width: 256,
+    height: 128,
+  },
+];
